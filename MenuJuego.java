@@ -12,12 +12,12 @@ public class MenuJuego {
     // Atributo de instancia para leer texto desde la consola
     private Scanner entradaTeclado;
 
-    // Constructor: inicializa el lector de consola
+    // inicializa el lector de consola
     public MenuJuego() {
         entradaTeclado = new Scanner(System.in);
     }
 
-    // Inicia el programa mostrando portada, esperando Enter y abriendo el menu
+    // Inicia el programa mostrando portada, presione Enter y abriendo el menu
     public void iniciar() {
         mostrarPortada();
         esperarEnter();
@@ -37,6 +37,7 @@ public class MenuJuego {
     }
 
     // Pausa hasta que el usuario presione Enter
+    // el nextLine lee toda la línea que el usuario escribe en la consola hasta que presiona Enter
     private void esperarEnter() {
         entradaTeclado.nextLine();
     }
@@ -58,7 +59,7 @@ public class MenuJuego {
         }
     }
 
-    // Imprime las opciones disponibles en el menu principal
+    // Imprime las opciones 
     private void imprimirMenuPrincipal() {
         System.out.println();
         System.out.println("--------------------------------------------------");
@@ -95,7 +96,7 @@ public class MenuJuego {
 
         while (partidaActiva) {
             tablero.imprimirTableroVisible();
-
+// el comando toUpperCase nos convierte todas las letras a mayúsculas
             System.out.println("Acciones: [V] Voltear casilla | [R] Reiniciar | [S] Salir al menu");
             System.out.print("Ingrese accion: ");
             String accionElegida = entradaTeclado.nextLine().trim().toUpperCase();
@@ -138,7 +139,8 @@ public class MenuJuego {
         return true;
     }
 
-    // Lee un numero entero desde consola usando nextLine y validacion manual
+    // Lee un numero entero desde consola usando nextLine y validacion 
+    //el trim para eliminar los espacios 
     private int leerNumeroEntero(String mensaje) {
         while (true) {
             System.out.print(mensaje);
@@ -151,13 +153,14 @@ public class MenuJuego {
             System.out.println("Error: ingrese un numero entero valido.");
         }
     }
-
+    // el lengh nos devuelve cuántos caracteres tiene un String
     // Verifica caracter por caracter que el texto contenga solo digitos numericos
     private boolean esNumeroEntero(String texto) {
         if (texto == null || texto.length() == 0) {
             return false;
         }
-
+// el char almacena un solo carácter
+// el charAT devuelve el carácter (char) que está en la posición indice dentro del texto.
         for (int indice = 0; indice < texto.length(); indice++) {
             char caracterActual = texto.charAt(indice);
             if (!Character.isDigit(caracterActual)) {

@@ -18,7 +18,7 @@ public class TableroDelJuego {
     private int cantidadColumnas;
     private int totalMinas;
 
-    // Constructor: crea el generador de numeros aleatorios
+    //  crea el generador de numeros aleatorios
     public TableroDelJuego() {
         generadorAleatorio = new Random();
     }
@@ -64,7 +64,7 @@ public class TableroDelJuego {
         }
     }
 
-    // Ubica totalMinas en posiciones distintas dentro del tablero (incluye bordes y esquinas)
+    // Ubica totalMinas en posiciones distintas dentro del tablero 
     private void colocarMinasAleatorias() {
         int minasColocadas = 0;
 
@@ -99,6 +99,7 @@ public class TableroDelJuego {
 
         for (int desplazamientoFila = -1; desplazamientoFila <= 1; desplazamientoFila++) {
             for (int desplazamientoColumna = -1; desplazamientoColumna <= 1; desplazamientoColumna++) {
+                //el boolean nos sirve para validar cuando es un si y un no 
                 boolean esMismaCasilla = (desplazamientoFila == 0 && desplazamientoColumna == 0);
 
                 if (!esMismaCasilla) {
